@@ -51,7 +51,7 @@ Putting this all together gives us the simple `PlayerMovedPacket` class:
 
 You may build and construct this packet however you want, but the library does not care as long as it knows what must be sent and received. This keeps the network data size at a minimum to ensure low latency (in addition to transitioning to a UDP backend) and a fast throughput.
 
-The only thing left is to make your current (or the games current) `PacketManager` aware of this new packet. This can be done on any `PacketManager` by calling `boolean PacketManager#registerPacket(Class<? extends Packet>)`. The function returns whether or not the packet was newly registered (`true`) or previously registered (`false`).
+The only thing left is to make your current (or the games current) `PacketManager` aware of this new packet. This can be done on any `PacketManager` by calling `boolean PacketManager#registerPacket(Class<? extends Packet>)`. The function returns whether or not the packet was successfully registered.
 
 ## PacketManager
 The `PacketManager` provides and concise and fast method to parse and build bytes for `Packet`s. It also is used to remember all currently registered `Packet`s so the server and client are able to read directly from the network into the correct `Packet` object. At the moment, whenever you build bytes from a `Packet`, the `PacketManager` will automatically register the packet so any future packets of that type may be received correctly.
