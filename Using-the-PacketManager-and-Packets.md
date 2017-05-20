@@ -7,6 +7,7 @@ The Packet class is how you will create your own packets to exchange information
 When creating a new packet and extending the original Packet class, you will only have one required method: `byte getId()` which is required for identifying your packet. In the future, a concrete list of all IDs will be developed so for now just chose an unused ID and move along.
 
 The most important and vital aspect of packets is transferring data, to do that you simply add any `public` field to your packet and annotate it. Let's say we had a simple `PlayerMovedPacket`.
+
     public class PlayerMovedPacket extends Packet {
     
         public byte getId() {
