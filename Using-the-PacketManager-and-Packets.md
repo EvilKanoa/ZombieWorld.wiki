@@ -56,7 +56,7 @@ The only thing left is to make your current (or the games current) `PacketManage
 ## PacketManager
 The `PacketManager` provides and concise and fast method to parse and build bytes for `Packet`s. It also is used to remember all currently registered `Packet`s so the server and client are able to read directly from the network into the correct `Packet` object. At the moment, whenever you build bytes from a `Packet`, the `PacketManager` will automatically register the packet so any future packets of that type may be received correctly.
 
-To send a `Packet`, the process may differ depending upon Server and Client implementation, but building the bytes to be sent is done the same way using a `PacketManager`. Use the `byte[] PacketManager#getBytes(Packet)` method to create a sendable array of bytes for the packet. Use the ` <T extends Packet>  T PacketManager#getPacket(byte[])` method to parse any received packet that has previously been registered to the `PacketManager`. The following uses our above example on the server side.
+To send a `Packet`, the process may differ depending upon Server and Client implementation, but building the bytes to be sent is done the same way using a `PacketManager`. Use the `byte[] PacketManager#getBytes(Packet)` method to create a sendable array of bytes for the packet. Use the `Packet PacketManager#getPacket(byte[])` method to parse any received packet that has previously been registered to the `PacketManager`. The following uses our above example on the server side.
 
     PacketManager pacman = server.getPacketManager();
     pacman.registerPacket(PlayerMovedPacket.class);
